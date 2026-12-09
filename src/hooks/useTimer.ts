@@ -46,17 +46,21 @@ export function useTimer({ settings, onSessionComplete }: UseTimerProps) {
   const startTimer = useCallback(() => {
     if (isRunning) return;
 
-    audio.playClick();
+    if (settings.sound_enabled) {
+      audio.playTimerStart();
+    }
     const targetEnd = Date.now() + timeRemaining * 1000;
     targetEndTimeRef.current = targetEnd;
     setIsRunning(true);
-  }, [isRunning, timeRemaining]);
+  }, [isRunning, timeRemaining, settings.sound_enabled]);
 
   // Pause timer
   const pauseTimer = useCallback(() => {
     if (!isRunning) return;
 
-    audio.playClick();
+    if (settings.sound_enabled) {
+      audio.playTimerPause();
+    }
     if (targetEndTimeRef.current) {
       const remainingSec = Math.max(0, Math.ceil((targetEndTimeRef.current - Date.now()) / 1000));
       setTimeRemaining(remainingSec);
@@ -67,7 +71,7 @@ export function useTimer({ settings, onSessionComplete }: UseTimerProps) {
       clearInterval(timerJobRef.current);
       timerJobRef.current = null;
     }
-  }, [isRunning]);
+  }, [isRunning, settings.sound_enabled]);
 
   // Toggle start / pause
   const toggleTimer = useCallback(() => {

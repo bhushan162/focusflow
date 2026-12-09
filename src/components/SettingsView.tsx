@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Settings } from '../types';
+import { audio } from '../services/audio';
 
 interface SettingsViewProps {
   settings: Settings;
@@ -322,13 +323,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* Section 5: Audio & Notifications */}
       <div className="card" style={{ margin: 0 }}>
         <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', letterSpacing: 1 }}>
-          AUDIO ALERTS
+          AUDIO ALERTS & CHIMES
         </span>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
           <div>
             <p style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF' }}>Sound Chimes</p>
-            <p style={{ fontSize: 11, color: 'var(--text-muted)' }}>Play pleasant bell chimes on session completion</p>
+            <p style={{ fontSize: 11, color: 'var(--text-muted)' }}>Play tones when timer starts and ending chimes</p>
           </div>
           <input
             type="checkbox"
@@ -337,6 +338,45 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             style={{ width: 22, height: 22, accentColor: 'var(--tomato-red)', cursor: 'pointer' }}
           />
         </div>
+
+        {/* Audio Test Controls */}
+        <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid #242424', display: 'flex', gap: 8 }}>
+          <button
+            className="btn-touch"
+            onClick={() => audio.playTimerStart()}
+            style={{
+              flex: 1,
+              height: 32,
+              backgroundColor: '#262626',
+              border: '1px solid var(--border-medium)',
+              color: '#FFFFFF',
+              borderRadius: 6,
+              fontSize: 11,
+              fontWeight: 600
+            }}
+          >
+            ▶ Test Start Tone
+          </button>
+          <button
+            className="btn-touch"
+            onClick={() => audio.playFocusComplete()}
+            style={{
+              flex: 1,
+              height: 32,
+              backgroundColor: '#262626',
+              border: '1px solid var(--border-medium)',
+              color: '#FFFFFF',
+              borderRadius: 6,
+              fontSize: 11,
+              fontWeight: 600
+            }}
+          >
+            🔔 Test Ending Chime
+          </button>
+        </div>
+        <p style={{ fontSize: 10, color: 'var(--text-subtle)', marginTop: 6, textAlign: 'center' }}>
+          Note: Ensure your iPhone physical mute switch (Silent Mode) is off to hear audio.
+        </p>
       </div>
 
       {/* Section 6: Data Backup & Restore */}
